@@ -1,0 +1,1032 @@
+/* ==========================================================================
+   JJD 2026 refresh
+   - Dark interior pages (matches home #14110d)
+   - Case study template: hero, lede, meta strip, reading column, next project
+   - Home fixes: mobile hero, logo size, contrast, reduced motion
+   Loaded after style.css (see functions.php).
+   ========================================================================== */
+
+:root {
+  --jj-ground: #14110d;
+  --jj-ground-soft: #1e1a14;
+  --jj-ground-raised: #262119;
+  --jj-line: rgba(243, 237, 225, 0.14);
+  --jj-paper: #f3ede1;
+  --jj-text: rgba(243, 237, 225, 0.84);
+  --jj-muted: #a99f8d;
+  --jj-accent: #f3ede1;
+  --jj-radius: 24px;
+  --jj-radius-sm: 14px;
+  --jj-gutter: 24px;
+  --jj-cs-max: 1440px;
+  --jj-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  :root { --jj-gutter: 40px; }
+}
+@media (min-width: 1100px) {
+  :root { --jj-gutter: 56px; }
+}
+
+/* --------------------------------------------------------------------------
+   Site-wide browser surfaces
+   -------------------------------------------------------------------------- */
+
+::selection { background: var(--jj-accent); color: var(--jj-ground); }
+
+html { scrollbar-color: #4a4237 var(--jj-ground); }
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--jj-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Logo: Anton caps, matching the JASON JONES header */
+#wrapper-navbar .navbar-brand a {
+  font-family: 'Anton', 'Bricolage Grotesque', system-ui, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Logo is now a <p>, keep the old <h1> type */
+#wrapper-navbar .navbar-brand {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: 0.25rem;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  #wrapper-navbar .navbar-brand a {
+    font-size: 20px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #wrapper-navbar .navbar { flex-wrap: wrap; row-gap: 12px; }
+}
+
+/* --------------------------------------------------------------------------
+   Home
+   -------------------------------------------------------------------------- */
+
+.intro h1 {
+  line-height: 0.9 !important;
+  margin-top: 40px;
+  margin-bottom: 0;
+}
+
+.intro h2 {
+  font-family: 'Jomhuria', 'Bricolage Grotesque', system-ui, sans-serif !important;
+  font-size: clamp(1.75rem, 0.8rem + 4vw, 4.5rem);
+  line-height: 1;
+  margin: 0.35em 0 0;
+  padding: 0 var(--jj-gutter);
+}
+
+@media (max-width: 768px) {
+  .intro h1 {
+    font-size: clamp(3.5rem, 22vw, 9rem) !important;
+    line-height: 0.88 !important;
+    padding: 0 16px;
+    letter-spacing: 0.02em;
+  }
+  .intro h2 { font-size: clamp(1.6rem, 8vw, 2.75rem); letter-spacing: 0.12rem; }
+}
+
+/* No orange accents */
+.csx { --accent: #f3ede1; }
+.csx__cta span { color: var(--jj-paper); }
+.jjd-otherwork__card:hover { border-color: rgba(243, 237, 225, 0.4) !important; }
+.jjd-otherwork__card:focus-visible { box-shadow: 0 0 0 2px #14100d, 0 0 0 4px #f3ede1 !important; }
+
+/* Other Work: secondary text to WCAG AA */
+.jjd-otherwork__blurb { color: rgba(243, 237, 225, 0.74) !important; }
+.jjd-otherwork__view { color: rgba(243, 237, 225, 0.74) !important; }
+.jjd-otherwork__card:hover .jjd-otherwork__view { color: #fff !important; }
+
+/* Contact marquee (home and About): same Anton treatment */
+.m-scroll__title h2 { color: #fff !important; }
+.m-scroll__title > div { animation-duration: 70s !important; }
+.m-scroll__title a {
+  font-family: 'Anton', 'Bricolage Grotesque', system-ui, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 5vw;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff !important;
+}
+.m-scroll__title a:hover { color: #fff !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+@media (max-width: 768px) {
+  .m-scroll__title a { font-size: 32px !important; }
+}
+
+/* About: marquee runs edge to edge like the home page */
+.jj-about-marquee {
+  width: 100vw;
+  max-width: none !important;
+  margin: clamp(80px, 11vw, 160px) 0 0 calc(50% - 50vw) !important;
+  overflow: hidden;
+  background: #14110d;
+}
+
+/* Contact marquee: hold still for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .m-scroll__title > div { animation: none !important; }
+  .m-scroll__title { transition: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Dark interior pages (body.jjd-dark is added in functions.php)
+   -------------------------------------------------------------------------- */
+
+body.jjd-dark,
+body.jjd-dark #page,
+body.jjd-dark .page-wrap,
+body.jjd-dark .full-width {
+  background: var(--jj-ground) !important;
+  color: var(--jj-text) !important;
+}
+
+body.jjd-dark .entry-content p,
+body.jjd-dark .entry-content li,
+body.jjd-dark .entry-content figcaption,
+body.jjd-dark .entry-content td {
+  color: var(--jj-text);
+}
+
+body.jjd-dark h1,
+body.jjd-dark h2,
+body.jjd-dark h3,
+body.jjd-dark h4,
+body.jjd-dark h5,
+body.jjd-dark #pagetitle,
+body.jjd-dark .entry-title,
+body.jjd-dark strong,
+body.jjd-dark b {
+  color: var(--jj-paper) !important;
+}
+
+body.jjd-dark .entry-title {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 0.6em;
+}
+
+body.jjd-dark .entry-content h2,
+body.jjd-dark .entry-content h3,
+body.jjd-dark .entry-content h4 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+body.jjd-dark .entry-content h4 {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+body.jjd-dark h4 a { color: var(--jj-paper) !important; }
+
+/* Images: drop the white plate */
+body.jjd-dark img,
+body.jjd-dark .wp-block-image,
+body.jjd-dark .page-template-fullwidth-page img,
+body.jjd-dark .page-template-fullwidthpage img {
+  background: transparent !important;
+}
+
+
+/* Links */
+body.jjd-dark .entry-content a {
+  color: var(--jj-paper);
+  text-decoration-color: rgba(243, 237, 225, 0.4);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+body.jjd-dark .entry-content a:hover { color: #fff; text-decoration-color: currentColor; }
+
+body.jjd-dark .link a,
+body.jjd-dark .link-gold a { color: var(--jj-paper) !important; text-decoration: none !important; }
+body.jjd-dark .link a::before,
+body.jjd-dark .link-gold a::before { background: var(--jj-accent) !important; height: 2px; }
+body.jjd-dark .link-gold a:hover { color: var(--jj-paper) !important; }
+
+body.jjd-dark .entry-content figure a,
+body.jjd-dark .entry-content .wp-block-image a { text-decoration: none; }
+
+body.jjd-dark hr,
+body.jjd-dark .wp-block-separator {
+  border: 0 !important;
+  border-top: 1px solid var(--jj-line) !important;
+  opacity: 1 !important;
+}
+
+body.jjd-dark .entry-content ul li::marker { color: var(--jj-muted); }
+
+/* Lightbox overlay follows the dark ground */
+body.jjd-dark .wp-lightbox-overlay .scrim { background-color: var(--jj-ground) !important; }
+
+/* Dropdown menu on dark */
+.dropdown-menu a { color: var(--jj-paper) !important; }
+.dropdown-menu a:hover,
+.dropdown-menu a:focus,
+.dropdown-item:hover,
+.dropdown-item:focus { background: var(--jj-ground-raised) !important; color: var(--jj-paper) !important; }
+
+/* Service pages: tighter reading width for intro copy */
+body.jjd-dark.page-template-fullwidthpage .entry-content > p {
+  max-width: 62ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Case studies (body.jjd-cs)
+   Full-bleed cover, sticky meta rail, wide main column, next-project card.
+   Markup: fullwidth-page.php + jjd_case_study_parts() in functions.php.
+   -------------------------------------------------------------------------- */
+
+body.jjd-cs { --jj-cs-max: 1440px; }
+/* style.css sets overflow:hidden on body, which stops position:sticky; clip keeps the
+   horizontal guard without creating a scroll container. */
+body.jjd-cs { overflow-x: clip !important; overflow-y: visible !important; }
+@media (min-width: 1100px) { body.jjd-cs { --jj-gutter: 56px; } }
+
+/* Hero: boxed image with the title inside, subtitle below */
+.jj-cs-hero {
+  max-width: var(--jj-cs-max);
+  margin: 0 auto;
+  padding: 32px var(--jj-gutter) 0;
+}
+.jj-cs-hero__frame {
+  position: relative;
+  height: clamp(340px, 62vh, 660px);
+  border-radius: var(--jj-radius);
+  overflow: hidden;
+  background: var(--jj-ground-soft);
+}
+.jj-cs-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: jj-settle 1.6s var(--jj-ease-out) both;
+}
+.jj-cs-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(20, 17, 13, 0.94) 0%,
+    rgba(20, 17, 13, 0.6) 32%,
+    rgba(20, 17, 13, 0.1) 64%,
+    rgba(20, 17, 13, 0.25) 100%);
+}
+.jj-cs-hero__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 44px);
+  max-width: 14ch;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem) !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.03em !important;
+  text-align: left !important;
+  text-wrap: balance;
+  color: var(--jj-paper) !important;
+}
+.jj-cs-hero__lede {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  max-width: 40ch;
+  text-align: left;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 600 !important;
+  font-size: clamp(1.5rem, 1rem + 1.9vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--jj-paper);
+  text-wrap: balance;
+}
+
+@keyframes jj-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+/* Layout: rail + main */
+.jj-cs-study {
+  max-width: var(--jj-cs-max);
+  margin: 0 auto;
+  padding: clamp(40px, 5vw, 72px) var(--jj-gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+@media (min-width: 960px) {
+  .jj-cs-study {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: clamp(48px, 6vw, 96px);
+  }
+}
+
+/* Rail */
+.jj-cs-rail { align-self: start; }
+@media (min-width: 960px) {
+  .jj-cs-rail { position: sticky; top: 32px; }
+}
+@media (max-width: 959px) { .jj-cs-rail { display: none; } }
+
+/* Meta: horizontal band under the tagline */
+.jj-cs-meta {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: clamp(20px, 2.5vw, 28px) 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 22px clamp(24px, 4vw, 64px);
+  border-top: 1px solid var(--jj-line);
+  border-bottom: 1px solid var(--jj-line);
+}
+@media (min-width: 720px) {
+  .jj-cs-meta { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+}
+.jj-cs-meta dt {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jj-muted);
+}
+.jj-cs-meta dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--jj-paper);
+}
+.jj-cs-meta dd a {
+  color: var(--jj-paper) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(243, 237, 225, 0.4) !important;
+  text-underline-offset: 0.2em;
+}
+.jj-cs-meta dd a::before { display: none; }
+
+.jj-cs-toc { display: none; }
+@media (min-width: 960px) {
+  .jj-cs-toc { display: block; }
+  .jj-cs-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .jj-cs-toc a {
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--jj-muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+  .jj-cs-toc a:hover,
+  .jj-cs-toc a.is-on { color: var(--jj-paper); }
+}
+
+/* Main column */
+.jj-cs-main { min-width: 0; }
+.jj-cs-main .entry-content { padding: 0 !important; }
+.jj-cs-main h2 { scroll-margin-top: 32px; }
+
+/* Remove the empty side columns used for centring */
+.jj-cs-main .wp-block-column:empty,
+.jj-cs-main > .entry-content > .wp-block-spacer:first-child { display: none; }
+
+/* Text columns read at a comfortable measure, left aligned */
+.jj-cs-main .wp-block-column[style*="flex-basis:60%"],
+.jj-cs-main .wp-block-column[style*="flex-basis:70%"] {
+  flex: 0 1 66ch !important;
+  max-width: 66ch;
+}
+.jj-cs-main .has-text-align-center:not(figure):not(.wp-block-image) { text-align: left !important; }
+.jj-cs-main > .entry-content > h2,
+.jj-cs-main > .entry-content > p { max-width: 66ch; }
+
+.jj-cs-main p,
+.jj-cs-main li {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.jj-cs-main li + li { margin-top: 0.55em; }
+
+.jj-cs-main h2 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem) !important;
+  line-height: 1.02;
+  letter-spacing: -0.025em !important;
+  margin-top: 0.4em !important;
+  margin-bottom: 0.6em;
+  text-wrap: balance;
+}
+.jj-cs-main h3 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Images: large, rounded, full width of the main column */
+.jj-cs-main .wp-block-columns { gap: 20px; }
+.jj-cs-main .wp-block-image,
+.jj-cs-main .wp-block-video { margin-bottom: 0; }
+.jj-cs-main .wp-block-image img,
+.jj-cs-main .wp-block-video video,
+.jj-cs-main .wp-block-gallery img { border-radius: 16px; }
+.jj-cs-main > .entry-content > .wp-block-image img,
+.jj-cs-main .wp-block-image.zoom img { width: 100%; height: auto; }
+
+/* Three images in a row become one wide image over a two-up pair */
+@media (min-width: 720px) {
+  .jj-cs-main .wp-block-columns:has(> .wp-block-column:nth-child(3):last-child):not(:has(img[style*="height:600px"])):not(:has(.wp-block-column > p, .wp-block-column > ul, .wp-block-column > h2)):not(:has(> .is-vertically-aligned-center)) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .jj-cs-main .wp-block-columns:has(> .wp-block-column:nth-child(3):last-child):not(:has(img[style*="height:600px"])):not(:has(.wp-block-column > p, .wp-block-column > ul, .wp-block-column > h2)):not(:has(> .is-vertically-aligned-center)) > .wp-block-column:first-child {
+    grid-column: 1 / -1;
+  }
+  .jj-cs-main .wp-block-columns:has(> .wp-block-column:nth-child(3):last-child):not(:has(img[style*="height:600px"])):not(:has(.wp-block-column > p, .wp-block-column > ul, .wp-block-column > h2)):not(:has(> .is-vertically-aligned-center)) img {
+    width: 100% !important;
+    height: auto;
+  }
+}
+
+/* Phone mockup rows sit on a raised panel */
+.jj-cs-main .wp-block-columns:has(img[style*="height:600px"]) {
+  background: #201b15;
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 48px) clamp(12px, 3vw, 40px);
+  gap: clamp(12px, 3vw, 40px);
+  align-items: flex-start;
+}
+.jj-cs-main .wp-block-columns:has(img[style*="height:600px"]) img { border-radius: 0; }
+
+/* Sections breathe */
+.jj-cs-main .wp-block-spacer[style*="height:80px"],
+.jj-cs-main .wp-block-spacer[style*="height:96px"],
+.jj-cs-main .wp-block-spacer[style*="height:100px"],
+.jj-cs-main .wp-block-spacer[style*="height:126px"] { height: clamp(48px, 7vw, 112px) !important; }
+
+/* Next / previous project */
+.jj-cs-next {
+  padding: clamp(96px, 12vw, 160px) var(--jj-gutter) 96px;
+  background: var(--jj-ground);
+}
+.jj-cs-next__inner { max-width: 1440px; margin: 0 auto; }
+.jj-cs-next__card {
+  position: relative;
+  display: block;
+  height: clamp(320px, 42vw, 520px);
+  border-radius: var(--jj-radius);
+  overflow: hidden;
+  background: var(--jj-ground-soft);
+  color: var(--jj-paper);
+  text-decoration: none !important;
+}
+.jj-cs-next__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--jj-ease-out);
+}
+.jj-cs-next__card:hover .jj-cs-next__img,
+.jj-cs-next__card:focus-visible .jj-cs-next__img { transform: scale(1.04); }
+.jj-cs-next__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(20, 17, 13, 0.94) 0%,
+    rgba(20, 17, 13, 0.55) 36%,
+    rgba(20, 17, 13, 0.12) 70%);
+}
+.jj-cs-next__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(24px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jj-cs-next__title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem) !important;
+  line-height: 0.95;
+  letter-spacing: -0.03em !important;
+  text-transform: none;
+  color: var(--jj-paper) !important;
+  text-wrap: balance;
+}
+.jj-cs-next__blurb {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: rgba(243, 237, 225, 0.84);
+}
+.jj-cs-next__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--jj-paper);
+}
+.jj-cs-next__arrow {
+  color: var(--jj-accent);
+  transition: transform 0.4s var(--jj-ease-out);
+}
+.jj-cs-next__card:hover .jj-cs-next__arrow { transform: translateX(6px); }
+.jj-cs-next__card:focus-visible { outline: 2px solid var(--jj-accent); outline-offset: 4px; }
+
+.jj-cs-prev {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  font-weight: 600;
+  color: var(--jj-text) !important;
+  text-decoration: none !important;
+}
+.jj-cs-prev:hover { color: var(--jj-paper) !important; }
+.jj-cs-prev span { color: var(--jj-muted); }
+
+@media (max-width: 781px) {
+  .jj-cs-hero { padding-top: 16px; }
+  .jj-cs-hero__frame { height: clamp(300px, 56vh, 460px); border-radius: 18px; }
+  .jj-cs-next__card { border-radius: 18px; }
+  .jj-cs-main .wp-block-columns { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-cs-hero__img { animation: none; }
+  .jj-cs-next__img,
+  .jj-cs-next__arrow,
+  .jj-cs-toc a { transition: none; }
+  .jj-cs-next__card:hover .jj-cs-next__img { transform: none; }
+}
+
+
+/* Transparent logos whose ink fails contrast (< 3:1) on the dark ground.
+   Measured per pixel against #14110d. The white tile sits on the figure so the
+   logo can scale inside it on hover; add new image IDs here as needed. */
+body.jjd-dark .entry-content figure:has(> img.wp-image-897),
+body.jjd-dark .entry-content figure:has(> img.wp-image-899),
+body.jjd-dark .entry-content figure:has(> img.wp-image-60),
+body.jjd-dark .entry-content figure:has(> img.wp-image-71),
+body.jjd-dark .entry-content figure:has(> img.wp-image-61),
+body.jjd-dark .entry-content figure:has(> img.wp-image-779),
+body.jjd-dark .entry-content figure:has(> img.wp-image-70),
+body.jjd-dark .entry-content figure:has(> img.wp-image-776),
+body.jjd-dark .entry-content figure:has(> img.wp-image-72),
+body.jjd-dark .entry-content figure:has(> img.wp-image-63),
+body.jjd-dark .entry-content figure:has(> img.wp-image-67),
+body.jjd-dark .entry-content figure:has(> img.wp-image-778),
+body.jjd-dark .entry-content figure:has(> img.wp-image-59) {
+  background: #fff !important;
+  padding: clamp(12px, 2vw, 28px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+body.jjd-dark.page-id-55 .wp-block-gallery .wp-block-image { background: #fff !important; border-radius: 14px; overflow: hidden; }
+
+/* --------------------------------------------------------------------------
+   About (page 255)
+   -------------------------------------------------------------------------- */
+
+body.page-id-255 .entry-header {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+body.page-id-255 .section { padding-top: 56px; }
+body.page-id-255 .entry-content { max-width: 1240px; margin: 0 auto; }
+
+.jj-about-intro {
+  gap: clamp(32px, 6vw, 96px) !important;
+  align-items: center !important;
+  margin-bottom: clamp(72px, 10vw, 140px) !important;
+}
+.jj-about-intro__text { flex: 1 1 54% !important; }
+.jj-about-intro__photo { flex: 1 1 46% !important; }
+.jj-about-intro__photo figure { margin: 0; }
+.jj-about-intro__photo img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--jj-radius);
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+}
+
+body.page-id-255 .jj-about-intro h2 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 1.6rem + 5vw, 6rem) !important;
+  line-height: 0.92;
+  letter-spacing: -0.035em !important;
+  margin: 0 0 0.35em !important;
+}
+.jj-about-lede {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  color: var(--jj-paper) !important;
+  max-width: 34ch;
+  margin: 0 0 1.6em;
+  text-wrap: pretty;
+}
+.jj-about-fact {
+  margin: 0 !important;
+  padding: 16px 0;
+  border-top: 1px solid var(--jj-line);
+  font-size: 1.0625rem;
+  max-width: 52ch;
+}
+.jj-about-fact:last-child { border-bottom: 1px solid var(--jj-line); }
+
+/* Details: editorial rows, label left and content right */
+.jj-about-row {
+  gap: clamp(16px, 5vw, 96px) !important;
+  padding: clamp(28px, 3.5vw, 44px) 0;
+  margin-bottom: 0 !important;
+  border-top: 1px solid var(--jj-line);
+  align-items: baseline !important;
+}
+.jj-about-row__label { flex: 0 0 240px !important; }
+.jj-about-row__body { flex: 1 1 auto !important; min-width: 0; }
+
+body.page-id-255 .jj-about-row h3,
+body.page-id-255 .jj-about-contact h3 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1rem !important;
+  line-height: 1.4;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--jj-muted) !important;
+  margin: 0;
+}
+
+body.page-id-255 .jj-about-row ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+}
+body.page-id-255 .jj-about-row li::marker { content: none; }
+
+/* Skills: large type, separated by thin slashes */
+body.page-id-255 .jj-about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5em;
+  row-gap: 0.1em;
+}
+body.page-id-255 .jj-about-skills li {
+  margin: 0 !important;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em;
+  color: var(--jj-paper);
+}
+body.page-id-255 .jj-about-skills li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.5em;
+  font-weight: 300;
+  color: rgba(243, 237, 225, 0.28);
+}
+
+/* Tools: quiet outlined tags */
+body.page-id-255 .jj-about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(20px, 2.5vw, 32px) !important;
+}
+body.page-id-255 .jj-about-tags li {
+  margin: 0 !important;
+  padding: 6px 14px;
+  border: 1px solid var(--jj-line);
+  border-radius: 999px;
+  font-size: 0.9375rem !important;
+  line-height: 1.4 !important;
+  color: var(--jj-text);
+}
+
+/* Awards and links: large lines with hairlines between */
+body.page-id-255 .jj-about-lines li {
+  margin: 0 !important;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--jj-line);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 1rem + 1.1vw, 2rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em;
+  color: var(--jj-paper);
+}
+body.page-id-255 .jj-about-lines li:first-child { padding-top: 0; }
+body.page-id-255 .jj-about-lines li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+body.page-id-255 .jj-about-lines a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--jj-paper) !important;
+  text-decoration: none !important;
+}
+body.page-id-255 .jj-about-lines a::after {
+  content: "";
+  width: 0.62em;
+  height: 0.62em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.55;
+  transition: transform 0.35s var(--jj-ease-out), opacity 0.35s ease;
+}
+body.page-id-255 .jj-about-lines a:hover::after,
+body.page-id-255 .jj-about-lines a:focus-visible::after {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+body.page-id-255 .jj-about-lines a::before { display: none !important; }
+
+@media (max-width: 781px) {
+  .jj-about-row { flex-direction: column; gap: 16px !important; }
+  .jj-about-row__label { flex: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-id-255 .jj-about-lines a::after { transition: none; }
+}
+
+.jj-about-contact {
+  margin-top: clamp(80px, 11vw, 160px);
+  padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 4vw, 48px);
+  border-top: 1px solid var(--jj-line);
+}
+.jj-about-contact > * { max-width: none !important; margin-left: 0 !important; }
+.jj-about-email { margin: 0; }
+body.page-id-255 .jj-about-email a {
+  font-family: 'Anton', 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 400 !important;
+  font-size: clamp(1.5rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--jj-paper);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+body.page-id-255 .jj-about-email a:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+@media (max-width: 781px) {
+  .jj-about-intro { flex-direction: column-reverse; align-items: stretch !important; }
+  .jj-about-intro__photo img { aspect-ratio: 1 / 1; }
+  body.page-id-255 .entry-content { padding: 0 var(--jj-gutter); }
+}
+
+/* --------------------------------------------------------------------------
+   Image zoom (js/jjd-zoom.js)
+   -------------------------------------------------------------------------- */
+
+/* Thumbnails: zoom cursor, image grows slightly inside its own frame */
+.jj-zoomable {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.jj-zoomable img {
+  cursor: zoom-in;
+  transition: transform 0.6s var(--jj-ease-out), filter 0.6s var(--jj-ease-out);
+  will-change: auto;
+}
+.jj-zoomable:hover img,
+.jj-zoomable img:focus-visible { transform: scale(1.03); }
+.jj-zoomable img:focus-visible { outline: 2px solid var(--jj-paper); outline-offset: -2px; }
+
+/* Logo tiles: the mark grows inside the white box, the box stays put */
+.jj-zoomable--tile:hover img,
+.jj-zoomable--tile img:focus-visible { transform: scale(1.07); }
+
+/* Dialog */
+.jj-zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jj-paper);
+  overflow: hidden;
+}
+.jj-zoom::backdrop {
+  background: rgba(20, 17, 13, 0.94);
+  backdrop-filter: blur(6px);
+}
+.jj-zoom[open] { display: grid; place-items: center; }
+html.jj-zoom-open { overflow: hidden; }
+
+.jj-zoom__figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(56px, 8vh, 88px) clamp(16px, 7vw, 112px);
+  box-sizing: border-box;
+}
+.jj-zoom__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.35s ease, transform 0.5s var(--jj-ease-out);
+  cursor: zoom-out;
+}
+.jj-zoom__img.is-in { opacity: 1; transform: none; }
+
+/* Logos keep their white tile when enlarged */
+body .jj-zoom.is-tile .jj-zoom__img {
+  background: #fff !important;
+  padding: clamp(20px, 4vw, 56px);
+  box-sizing: border-box;
+  max-width: min(100%, 880px);
+}
+
+.jj-zoom__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--jj-line);
+  border-radius: 999px;
+  background: rgba(30, 26, 20, 0.7);
+  color: var(--jj-paper);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.jj-zoom__btn:hover { background: rgba(48, 42, 33, 0.9); border-color: rgba(243, 237, 225, 0.35); }
+.jj-zoom__btn:focus-visible { outline: 2px solid var(--jj-paper); outline-offset: 3px; }
+.jj-zoom__btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jj-zoom__close { top: 16px; right: 16px; }
+.jj-zoom__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.jj-zoom__next { right: 16px; top: 50%; transform: translateY(-50%); }
+.jj-zoom.is-single .jj-zoom__prev,
+.jj-zoom.is-single .jj-zoom__next { display: none; }
+
+.jj-zoom__count {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--jj-muted);
+}
+
+@media (max-width: 640px) {
+  .jj-zoom__prev,
+  .jj-zoom__next { top: auto; bottom: 8px; transform: none; }
+  .jj-zoom__figure { padding: 64px 12px 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-zoomable img,
+  .jj-zoom__img { transition: none; }
+  .jj-zoomable:hover img { transform: none; }
+  .jj-zoom__img { opacity: 1; transform: none; }
+}
+
+
+/* --------------------------------------------------------------------------
+   Shared frame: header, home sections and case studies share one content edge
+   (max 1440px less the gutter on each side)
+   -------------------------------------------------------------------------- */
+#wrapper-navbar .navbar {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#wrapper-navbar .navbar-brand a { margin-left: 0 !important; }
+#wrapper-navbar .navbar > .container-fluid {
+  max-width: var(--jj-cs-max);
+  margin: 0 auto;
+  padding-left: var(--jj-gutter) !important;
+  padding-right: var(--jj-gutter) !important;
+}
+#wrapper-navbar .navbar-toggler {
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+@media (min-width: 768px) {
+  #wrapper-navbar #main-menu > li:last-child > .nav-link { padding-right: 0 !important; margin-right: 0 !important; }
+}
+
+.csx,
+.jjd-otherwork__wrap {
+  padding-left: var(--jj-gutter) !important;
+  padding-right: var(--jj-gutter) !important;
+}
+.csx__inner,
+.jjd-otherwork__inner {
+  max-width: calc(var(--jj-cs-max) - 2 * var(--jj-gutter)) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Home hero (2026-12): Anton name across the frame, one statement below,
+   letter-by-letter entrance.
+   -------------------------------------------------------------------------- */
+.jj-hero { background: #14110d; padding: clamp(56px, 9vw, 128px) var(--jj-gutter) 0; }
+.jj-hero__inner { max-width: calc(var(--jj-cs-max) - 2 * var(--jj-gutter)); margin: 0 auto; }
+.jj-hero h1.jj-hero__name {
+  margin: 0;
+  font-family: 'Anton', 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #f3ede1;
+  letter-spacing: 0;
+  position: static;
+}
+.jj-hero p { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+.jj-hero__role { color: #f3ede1; }
+.jj-hero__bio { color: #a99f8d; }
+.csx { padding-top: clamp(88px, 10vw, 136px) !important; }
+
+.jj-hero--statement .jj-hero__inner { display: grid; gap: clamp(24px, 3vw, 44px); justify-items: start; }
+.jj-hero--statement h1.jj-hero__name {
+  font-size: calc((min(100vw, var(--jj-cs-max)) - 2 * var(--jj-gutter)) / 4.97);
+  line-height: .86;
+  text-align: left;
+  white-space: nowrap;
+}
+.jj-hero--statement .jj-hero__lede {
+  max-width: 36ch;
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.jj-hero--statement .jj-hero__bio { font-weight: 500; }
+.jj-hero--statement h1.jj-hero__name { overflow: clip; overflow-clip-margin: 0.25em; padding-bottom: .06em; }
+.jj-hero__ch { display: inline-block; white-space: pre; transform-origin: 50% 100%; }
+.jj-hero.is-animating .jj-hero__ch {
+  animation: jj-letter 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 120ms);
+}
+@keyframes jj-letter {
+  0%   { transform: translateY(110%) scaleY(1.9) skewX(-8deg); filter: blur(10px); opacity: 0; }
+  45%  { opacity: 1; }
+  70%  { transform: translateY(-3%) scaleY(.96) skewX(0); filter: blur(0); }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+.jj-hero.is-animating .jj-hero__lede { animation: jj-lede .9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 820ms; }
+@keyframes jj-lede { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .jj-hero.is-animating .jj-hero__ch, .jj-hero.is-animating .jj-hero__lede { animation: none; }
+}
