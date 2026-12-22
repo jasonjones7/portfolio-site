@@ -132,25 +132,28 @@
 })();
 
 /**
- * Branding page: thumbnails fade up as they scroll into view.
+ * Scroll fade-up: Branding thumbnails and case study content.
  * Visible by default; hidden only once this script runs, and never under reduced motion.
  */
 (function () {
   'use strict';
-  if (!document.body.classList.contains('page-id-55')) { return; }
-  if (!('IntersectionObserver' in window)) { return; }
+  var b = document.body.classList;
+  var sel = b.contains('page-id-55') ? '.entry-content .wp-block-gallery > figure'
+    : b.contains('jjd-cs') ? '.jj-cs-meta, .jj-cs-rail, .jj-cs-main .entry-content > *, .jj-cs-next__card, .jj-cs-prev'
+    : null;
+  if (!sel || !('IntersectionObserver' in window)) { return; }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-  var items = document.querySelectorAll('.entry-content .wp-block-gallery > figure');
+  var items = document.querySelectorAll(sel);
   if (!items.length) { return; }
   Array.prototype.forEach.call(items, function (el) { el.classList.add('jj-reveal'); });
   var io = new IntersectionObserver(function (entries) {
     var shown = 0;
     entries.forEach(function (en) {
       if (!en.isIntersecting) { return; }
-      en.target.style.transitionDelay = (shown++ * 90) + 'ms';
+      en.target.style.transitionDelay = Math.min(shown++, 5) * 90 + 'ms';
       en.target.classList.add('is-in');
       io.unobserve(en.target);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   Array.prototype.forEach.call(items, function (el) { io.observe(el); });
 })();
