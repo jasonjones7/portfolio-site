@@ -13,21 +13,31 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 
 
-<div class="container-fluid intro" style="background:#14110D;">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="">
-		  <h1 style="color:white;">Jason Jones</h1>
-      </div>
-    </div>
+<section class="jj-hero jj-hero--statement" aria-label="Introduction">
+  <div class="jj-hero__inner">
+    <h1 class="jj-hero__name">Jason Jones</h1>
+    <p class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of experience in the agency and marketing sectors. Based in Atlanta.</span></p>
   </div>
-  <div class="row">
-    <div class="col-md-12">
-      <h2 style="color:white !important; text-align: center;">Designer & front-end developer</h2>
-      <p>Over ten years of experience in the agency and marketing sectors. Based in Atlanta.</p>
-    </div>
-  </div>
-</div> 
+</section>
+<script>
+(function () {
+  var hero = document.querySelector('.jj-hero--statement');
+  var h1 = hero && hero.querySelector('.jj-hero__name');
+  if (!h1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var text = h1.textContent;
+  h1.setAttribute('aria-label', text);
+  h1.textContent = '';
+  Array.prototype.forEach.call(text, function (c, i) {
+    var s = document.createElement('span');
+    s.className = 'jj-hero__ch';
+    s.setAttribute('aria-hidden', 'true');
+    s.style.setProperty('--i', i);
+    s.textContent = c;
+    h1.appendChild(s);
+  });
+  hero.classList.add('is-animating');
+})();
+</script> 
 
 
 <section class="csx" style="padding-top:124px;">
