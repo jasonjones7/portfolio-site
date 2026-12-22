@@ -130,3 +130,27 @@
 		init();
 	}
 })();
+
+/**
+ * Branding page: thumbnails fade up as they scroll into view.
+ * Visible by default; hidden only once this script runs, and never under reduced motion.
+ */
+(function () {
+  'use strict';
+  if (!document.body.classList.contains('page-id-55')) { return; }
+  if (!('IntersectionObserver' in window)) { return; }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var items = document.querySelectorAll('.entry-content .wp-block-gallery > figure');
+  if (!items.length) { return; }
+  Array.prototype.forEach.call(items, function (el) { el.classList.add('jj-reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    var shown = 0;
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) { return; }
+      en.target.style.transitionDelay = (shown++ * 90) + 'ms';
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+})();
