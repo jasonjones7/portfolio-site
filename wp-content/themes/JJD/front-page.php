@@ -15,25 +15,31 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 <section class="jj-hero jj-hero--statement" aria-label="Introduction">
   <div class="jj-hero__inner">
-    <h1 class="jj-hero__name">Jason Jones</h1>
-    <p class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of experience in the agency and marketing sectors. Based in Atlanta.</span></p>
+    <h1 class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of experience in the agency and marketing sectors. Based in Atlanta.</span></h1>
   </div>
 </section>
 <script>
 (function () {
   var hero = document.querySelector('.jj-hero--statement');
-  var h1 = hero && hero.querySelector('.jj-hero__name');
-  if (!h1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var text = h1.textContent;
-  h1.setAttribute('aria-label', text);
-  h1.textContent = '';
-  Array.prototype.forEach.call(text, function (c, i) {
-    var s = document.createElement('span');
-    s.className = 'jj-hero__ch';
-    s.setAttribute('aria-hidden', 'true');
-    s.style.setProperty('--i', i);
-    s.textContent = c;
-    h1.appendChild(s);
+  var lede = hero && hero.querySelector('.jj-hero__lede');
+  if (!lede || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  lede.setAttribute('aria-label', lede.textContent.replace(/\s+/g, ' ').trim());
+  var n = 0;
+  Array.prototype.forEach.call(lede.children, function (part) {
+    var words = part.textContent.split(' ');
+    part.textContent = '';
+    part.setAttribute('aria-hidden', 'true');
+    words.forEach(function (w, k) {
+      var mask = document.createElement('span');
+      mask.className = 'jj-hero__mask';
+      var word = document.createElement('span');
+      word.className = 'jj-hero__word';
+      word.style.setProperty('--i', n++);
+      word.textContent = w;
+      mask.appendChild(word);
+      part.appendChild(mask);
+      if (k < words.length - 1) part.appendChild(document.createTextNode(' '));
+    });
   });
   hero.classList.add('is-animating');
 })();
