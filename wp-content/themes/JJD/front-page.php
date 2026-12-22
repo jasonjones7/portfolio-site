@@ -15,7 +15,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 <section class="jj-hero jj-hero--statement" aria-label="Introduction">
   <div class="jj-hero__inner">
-    <h1 class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of experience in the agency and marketing sector. Based in Atlanta.</span></h1>
+    <h1 class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of agency and marketing experience. Based in Atlanta.</span></h1>
   </div>
 </section>
 <script>
