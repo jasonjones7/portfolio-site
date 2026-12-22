@@ -681,11 +681,11 @@ body.page-id-255 .jj-about-intro h2 {
 body.page-id-255 .jj-about-row h3,
 body.page-id-255 .jj-about-contact h3 {
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1rem !important;
-  line-height: 1.4;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem) !important;
+  line-height: 1.35;
   text-transform: none !important;
-  letter-spacing: 0 !important;
+  letter-spacing: -0.01em !important;
   color: var(--jj-muted) !important;
   margin: 0;
 }
@@ -1024,4 +1024,20 @@ body .jj-zoom.is-tile .jj-zoom__img {
 }
 @media (prefers-reduced-motion: reduce) {
   .jj-hero.is-animating .jj-hero__word { animation: none; }
+}
+
+/* Interior page titles: SemiBold, matching the homepage intro's lead weight */
+body.jjd-dark .entry-title,
+body.jjd-dark .entry-content h1,
+body.jjd-cs h1.jj-cs-hero__title { font-weight: 600 !important; }
+
+/* Branding page: thumbnails fade up on scroll (class added by js/jjd-zoom.js) */
+.jj-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1), transform .9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jj-reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jj-reveal { opacity: 1; transform: none; transition: none; }
 }

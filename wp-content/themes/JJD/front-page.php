@@ -15,7 +15,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 <section class="jj-hero jj-hero--statement" aria-label="Introduction">
   <div class="jj-hero__inner">
-    <h1 class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of experience in the agency and marketing sectors. Based in Atlanta.</span></h1>
+    <h1 class="jj-hero__lede"><span class="jj-hero__role">Designer &amp; front-end developer.</span> <span class="jj-hero__bio">Over ten years of experience in the agency and marketing sector. Based in Atlanta.</span></h1>
   </div>
 </section>
 <script>
@@ -48,7 +48,7 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 <section class="csx" style="padding-top:124px;">
   <div class="csx__inner">
-    <header class="csx__header">
+    <header class="csx__header" id="work" style="scroll-margin-top:40px;">
       <div>
         <!-- <p class="csx__eyebrow">Selected Work</p> -->
         <h2 class="csx__title">Featured Work</h2>
