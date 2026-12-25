@@ -90,12 +90,19 @@ function jjd_case_studies() {
 		534 => array( 'img' => $img . 'rocket-thumb.jpg', 'blurb' => "Developed the online presence for Florida's largest veteran-focused non-profits." ),
 		116 => array( 'img' => $img . 'hotdog-thumb.jpg', 'blurb' => "Designed and developed the website for one of the nation's oldest food manufacturers." ),
 		13  => array( 'img' => $img . 'church-thumb.jpg', 'blurb' => "Reimagined the online reputation for Tallahassee's largest Episcopal church." ),
+		1082 => array( 'img' => $img . 'wos-thumb.jpg', 'blurb' => "Brought one consistent set of headings, buttons and navigation to Tallahassee's free festival of literature and music." ),
 	);
 }
 
 // Current, previous and next case study for a page ID, or null.
 function jjd_case_study_nav( $id ) {
-	$all = jjd_case_studies();
+	$all = array_filter(
+		jjd_case_studies(),
+		function ( $pid ) use ( $id ) {
+			return $pid === $id || 'publish' === get_post_status( $pid );
+		},
+		ARRAY_FILTER_USE_KEY
+	);
 	if ( ! isset( $all[ $id ] ) ) {
 		return null;
 	}
