@@ -75,8 +75,12 @@
 			// Tall images (emails, long pages) open at readable width and scroll.
 			var w = src.naturalWidth || parseInt(src.getAttribute('width'), 10) || 1;
 			var h = src.naturalHeight || parseInt(src.getAttribute('height'), 10) || 0;
-			var tall = h / w > 1.8;
+			// Anything that won't fit the screen at a readable width scrolls instead of being cut off.
+			var ratio = h / w;
+			var cap = Math.min(w, ratio > 1.8 ? 720 : 1200, window.innerWidth - 32);
+			var tall = cap * ratio > window.innerHeight - 144;
 			dlg.classList.toggle('is-tall', tall);
+			big.style.maxWidth = tall ? 'min(100%, ' + Math.round(cap) + 'px)' : '';
 			fig.scrollTop = 0;
 			big.classList.remove('is-in');
 			big.src = largestSrc(src);
