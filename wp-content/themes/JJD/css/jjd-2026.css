@@ -1055,3 +1055,8 @@ body.jjd-cs .jj-cs-hero__lede { animation: jj-cs-lede .9s cubic-bezier(0.16, 1, 
     font-size: calc((min(100vw, var(--jj-cs-max)) - 2 * var(--jj-gutter) - clamp(24px, 4vw, 48px)) / 41.8);
   }
 }
+
+/* Interior pages: same space between the nav and the page title as the homepage intro */
+body.jjd-dark:not(.jjd-cs) #full-width-page-wrapper,
+body.jjd-dark:not(.jjd-cs) #page-wrapper { padding-top: clamp(56px, 9vw, 128px) !important; }
+body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !important; margin-top: 0 !important; }
