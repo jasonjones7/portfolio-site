@@ -58,70 +58,54 @@ $container = get_theme_mod( 'understrap_container_type' );
 
     <div class="csx__row" id="csxRow">
       
-      <article class="csx__panel is-active" tabindex="0">
+      <article class="csx__panel">
         <a class="csx__link" href="/visit-wakulla/" aria-label="View the Visit Wakulla case study"></a>
         <img class="csx__img" src="/wp-content/themes/JJD/img/swamp-thumb.jpg" alt="">
         <div class="csx__scrim"></div>
-        <div class="csx__label"><div class="csx__label-inner">
-          <span class="csx__label-title">Visit Wakulla</span>
-          <!-- <span class="csx__label-industry">Eco-tourism / Branding, UX/UI & development</span> -->
-        </div></div>
         <div class="csx__content">
           <!-- <span class="csx__content-industry">Eco-tourism / Branding, UX/UI & developmentv</span> -->
           <h2 class="csx__content-title">Visit Wakulla</h2>
           <p class="csx__content-blurb">Rebuilt and rebranded one of North Florida's most prominent tourism organizations.</p>
-          <span class="csx__cta">View case study <span aria-hidden="true">→</span></span>
+          <span class="csx__cta">View case study <span class="csx__arrow" aria-hidden="true">&rarr;</span></span>
         </div>
         <!-- <span class="csx__index">01</span> -->
       </article>
 
-      <article class="csx__panel" tabindex="0">
+      <article class="csx__panel">
         <a class="csx__link" href="/veterans-florida/" aria-label="View the Veterans Florida case study"></a>
         <img class="csx__img" src="/wp-content/themes/JJD/img/rocket-thumb.jpg" alt="">
         <div class="csx__scrim"></div>
-        <div class="csx__label"><div class="csx__label-inner">
-          <span class="csx__label-title">Veterans Florida</span>
-          <!-- <span class="csx__label-industry">Non-profit / UX/UI & development</span> -->
-        </div></div>
         <div class="csx__content">
           <!-- <span class="csx__content-industry">Non-profit / UX/UI & development</span> -->
           <h2 class="csx__content-title">Veterans Florida</h2>
           <p class="csx__content-blurb">Developed the online presence for Florida's largest veteran-focused non-profits.</p>
-          <span class="csx__cta">View case study <span aria-hidden="true">→</span></span>
+          <span class="csx__cta">View case study <span class="csx__arrow" aria-hidden="true">&rarr;</span></span>
         </div>
         <!-- <span class="csx__index">02</span> -->
       </article>
 
-      <article class="csx__panel" tabindex="0">
+      <article class="csx__panel">
         <a class="csx__link" href="/saint-johns-episcopal-church/" aria-label="View the St. John&#8217;s Episcopal Church case study"></a>
         <img class="csx__img" src="/wp-content/themes/JJD/img/church-thumb.jpg" alt="">
         <div class="csx__scrim"></div>
-        <div class="csx__label"><div class="csx__label-inner">
-          <span class="csx__label-title">St. John's Episcopal Church</span>
-          <!-- <span class="csx__label-industry">Religious organization / UX/UI & development</span> -->
-        </div></div>
         <div class="csx__content">
           <!-- <span class="csx__content-industry">Religious Organization / UX/UI & developmen</span> -->
           <h2 class="csx__content-title">St. John's Episcopal Church</h2>
           <p class="csx__content-blurb">Reimagined the online reputation for Tallahassee's largest Episcopal church.</p>
-          <span class="csx__cta">View case study <span aria-hidden="true">→</span></span>
+          <span class="csx__cta">View case study <span class="csx__arrow" aria-hidden="true">&rarr;</span></span>
         </div>
         <!-- <span class="csx__index">03</span> -->
       </article>
 
-      <article class="csx__panel" tabindex="0">
+      <article class="csx__panel">
         <a class="csx__link" href="/stahl-meyer-foods-inc/" aria-label="View the Stahl-Meyer Foods, Inc. case study"></a>
         <img class="csx__img" src="/wp-content/themes/JJD/img/hotdog-thumb.jpg" alt="">
         <div class="csx__scrim"></div>
-        <div class="csx__label"><div class="csx__label-inner">
-          <span class="csx__label-title">Stahl-Meyer Foods, Inc.</span>
-          <!-- <span class="csx__label-industry">Food Manufacturing / UX/UI & development</span> -->
-        </div></div>
         <div class="csx__content">
           <!-- <span class="csx__content-industry">Food Manufacturing / UX/UI & development</span> -->
           <h2 class="csx__content-title">Stahl-Meyer Foods, Inc.</h2>
           <p class="csx__content-blurb">Designed and developed the website for one of the nation's oldest food manufacturers.</p>
-          <span class="csx__cta">View case study <span aria-hidden="true">→</span></span>
+          <span class="csx__cta">View case study <span class="csx__arrow" aria-hidden="true">&rarr;</span></span>
         </div>
         <!-- <span class="csx__index">04</span> -->
       </article>
@@ -130,24 +114,7 @@ $container = get_theme_mod( 'understrap_container_type' );
   </div>
 </section>
 
-<script>
-  (function () {
-    var row = document.getElementById('csxRow');
-    if (!row) return;
-    var panels = row.querySelectorAll('.csx__panel');
-    function activate(el) {
-      panels.forEach(function (p) { p.classList.remove('is-active'); });
-      el.classList.add('is-active');
-    }
-    panels.forEach(function (panel) {
-      panel.addEventListener('mouseenter', function () { activate(panel); });
-      panel.addEventListener('focus', function () { activate(panel); });
-    });
-  })();
-</script>
-
-
-  <div class="jjd-otherwork__wrap" style="background:#14110D;">
+<div class="jjd-otherwork__wrap" style="background:#14110D;">
     <div class="jjd-otherwork__inner">
       <header class="jjd-otherwork__head">
         <div>
