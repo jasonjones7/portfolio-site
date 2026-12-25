@@ -1190,3 +1190,27 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !imp
 @media (prefers-reduced-motion: reduce) {
   .jj-clients__item img { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Homepage sections (Case Studies, Other Work, Clients): one heading style,
+   left-aligned, and the same space between each section and above each grid.
+   -------------------------------------------------------------------------- */
+:root { --jj-section-gap: clamp(96px, 12vw, 168px); --jj-head-gap: clamp(28px, 3.5vw, 48px); }
+.csx { padding-bottom: 0 !important; }
+.jjd-otherwork__wrap { padding-top: var(--jj-section-gap) !important; padding-bottom: 0 !important; }
+.jj-clients { padding-top: var(--jj-section-gap) !important; padding-bottom: var(--jj-section-gap); }
+.csx .csx__header,
+.jjd-otherwork__head { margin: 0 0 var(--jj-head-gap) !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.csx .csx__title,
+.jjd-otherwork__title,
+.jj-clients h2.jj-clients__title {
+  margin: 0 !important;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.6rem + 2vw, 3.75rem) !important;
+  line-height: .95 !important;
+  letter-spacing: -0.02em !important;
+  text-align: left !important;
+  color: #fff;
+}
+.jj-clients h2.jj-clients__title { margin-bottom: var(--jj-head-gap) !important; }
