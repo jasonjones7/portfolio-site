@@ -1060,3 +1060,59 @@ body.jjd-cs .jj-cs-hero__lede { animation: jj-cs-lede .9s cubic-bezier(0.16, 1, 
 body.jjd-dark:not(.jjd-cs) #full-width-page-wrapper,
 body.jjd-dark:not(.jjd-cs) #page-wrapper { padding-top: clamp(56px, 9vw, 128px) !important; }
 body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !important; margin-top: 0 !important; }
+
+/* --------------------------------------------------------------------------
+   Featured Work: 2x2 grid, info always shown; hover zooms the image and
+   extends the arrow.
+   -------------------------------------------------------------------------- */
+.csx .csx__row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  height: auto !important;
+}
+@media (min-width: 720px) {
+  .csx .csx__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+.csx .csx__panel {
+  flex: none !important;
+  min-height: 0 !important;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  cursor: pointer;
+}
+@media (max-width: 719px) { .csx .csx__panel { aspect-ratio: 4 / 5; } }
+.csx .csx__label { display: none !important; }
+.csx .csx__img { transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+.csx .csx__panel:hover .csx__img,
+.csx .csx__panel:focus-within .csx__img { transform: scale(1.05); }
+.csx .csx__content {
+  opacity: 1 !important;
+  transform: none !important;
+  padding: clamp(24px, 3vw, 40px);
+  gap: 12px;
+  pointer-events: none;
+}
+.csx .csx__content-title { font-size: clamp(1.9rem, 1.1rem + 1.6vw, 2.75rem); line-height: 1; }
+.csx .csx__content-blurb { font-size: 1rem; line-height: 1.5; max-width: 34ch; }
+.csx .csx__panel:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.csx .csx__link:focus-visible { outline: none; }
+
+/* Arrow and text: same hover as the Other Work tiles (arrow nudges 4px, text turns white) */
+.csx .csx__arrow { display: inline-block; color: inherit !important; transition: transform .3s ease; }
+.csx .csx__panel:hover .csx__arrow,
+.csx .csx__panel:focus-within .csx__arrow { transform: translateX(4px); }
+.csx .csx__content-title,
+.csx .csx__content-blurb,
+.csx .csx__cta { transition: color .3s ease; }
+.csx .csx__panel:hover .csx__content-title,
+.csx .csx__panel:hover .csx__content-blurb,
+.csx .csx__panel:hover .csx__cta,
+.csx .csx__panel:focus-within .csx__content-title,
+.csx .csx__panel:focus-within .csx__content-blurb,
+.csx .csx__panel:focus-within .csx__cta { color: #fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .csx .csx__img, .csx .csx__arrow { transition: none; }
+  .csx .csx__panel:hover .csx__img, .csx .csx__panel:focus-within .csx__img { transform: none; }
+}
