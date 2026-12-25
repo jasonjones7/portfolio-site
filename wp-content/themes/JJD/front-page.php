@@ -46,6 +46,22 @@ $container = get_theme_mod( 'understrap_container_type' );
 </script> 
 
 
+<section class="jj-clients" aria-labelledby="clients-title">
+  <div class="jj-clients__inner">
+    <h2 class="jj-clients__title" id="clients-title">Clients</h2>
+    <ul class="jj-clients__list">
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/florida-state-parks.svg" alt="Florida State Parks" width="500" height="126" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/veterans-florida.png" alt="Veterans Florida" width="800" height="282" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/word-of-south.png" alt="Word of South" width="400" height="185" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/visit-wakulla.svg" alt="Visit Wakulla" width="185" height="63" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/golds-gym.svg" alt="Gold&#8217;s Gym" width="128" height="128" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/laguna-caribe.png" alt="Laguna Caribe" width="400" height="160" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/kitchen-law.svg" alt="The Kitchen Law Firm" width="776" height="402" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item is-mono"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/warshauer-atkins.png" alt="Warshauer Atkins" width="441" height="362" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
+</section>
+
 <section class="csx" style="padding-top:124px;">
   <div class="csx__inner">
     <header class="csx__header" id="work" style="scroll-margin-top:40px;">
