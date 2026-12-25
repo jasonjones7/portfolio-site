@@ -593,8 +593,6 @@ body.jjd-cs { overflow-x: clip !important; overflow-y: visible !important; }
 body.jjd-dark .entry-content figure:has(> img.wp-image-897),
 body.jjd-dark .entry-content figure:has(> img.wp-image-899),
 body.jjd-dark .entry-content figure:has(> img.wp-image-60),
-body.jjd-dark .entry-content figure:has(> img.wp-image-1104),
-body.jjd-dark .entry-content figure:has(> img.wp-image-1105),
 body.jjd-dark .entry-content figure:has(> img.wp-image-71),
 body.jjd-dark .entry-content figure:has(> img.wp-image-61),
 body.jjd-dark .entry-content figure:has(> img.wp-image-779),
@@ -1256,4 +1254,17 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !imp
   font-size: 0.875rem !important;
   line-height: 1.4;
   color: var(--jj-muted) !important;
+}
+
+/* Zoom: images that fit are capped to the screen so nothing is clipped */
+.jj-zoom:not(.is-tall) .jj-zoom__img { max-height: calc(100dvh - 2 * clamp(56px, 8vh, 88px)); }
+
+/* Work pages: a title placed in the editor (Email Design) matches the page-header title */
+body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+  margin: 0 0 0.6em !important;
 }
