@@ -1136,3 +1136,11 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !imp
   max-height: none;
   cursor: auto;
 }
+
+/* Nav: Work dropdown items line up with the parent "Work" label (desktop menu) */
+@media (min-width: 768px) {
+  #main-menu .dropdown-menu {
+    left: calc(var(--jj-dd-shift, -26px)) !important;
+    margin-top: 0 !important;
+  }
+}
