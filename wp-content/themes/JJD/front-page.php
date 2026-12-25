@@ -46,22 +46,6 @@ $container = get_theme_mod( 'understrap_container_type' );
 </script> 
 
 
-<section class="jj-clients" aria-labelledby="clients-title">
-  <div class="jj-clients__inner">
-    <h2 class="jj-clients__title" id="clients-title">Clients</h2>
-    <ul class="jj-clients__list">
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/florida-state-parks.svg" alt="Florida State Parks" width="500" height="126" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/veterans-florida.png" alt="Veterans Florida" width="800" height="282" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/word-of-south.png" alt="Word of South" width="400" height="185" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/visit-wakulla.svg" alt="Visit Wakulla" width="185" height="63" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/golds-gym.svg" alt="Gold&#8217;s Gym" width="128" height="128" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/laguna-caribe.png" alt="Laguna Caribe" width="400" height="160" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/kitchen-law.svg" alt="The Kitchen Law Firm" width="776" height="402" loading="lazy" decoding="async"></li>
-      <li class="jj-clients__item is-mono"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/warshauer-atkins.png" alt="Warshauer Atkins" width="441" height="362" loading="lazy" decoding="async"></li>
-    </ul>
-  </div>
-</section>
-
 <section class="csx" style="padding-top:124px;">
   <div class="csx__inner">
     <header class="csx__header" id="work" style="scroll-margin-top:40px;">
@@ -114,13 +98,12 @@ $container = get_theme_mod( 'understrap_container_type' );
       </article>
 
       <article class="csx__panel">
-        <a class="csx__link" href="/stahl-meyer-foods-inc/" aria-label="View the Stahl-Meyer Foods, Inc. case study"></a>
-        <img class="csx__img" src="/wp-content/themes/JJD/img/hotdog-thumb.jpg" alt="">
+        <a class="csx__link" href="/word-of-south/" aria-label="View the Word of South case study"></a>
+        <img class="csx__img" src="/wp-content/themes/JJD/img/wos-thumb.jpg" alt="">
         <div class="csx__scrim"></div>
         <div class="csx__content">
-          <!-- <span class="csx__content-industry">Food Manufacturing / UX/UI & development</span> -->
-          <h2 class="csx__content-title">Stahl-Meyer Foods, Inc.</h2>
-          <p class="csx__content-blurb">Designed and developed the website for one of the nation's oldest food manufacturers.</p>
+                    <h2 class="csx__content-title">Word of South</h2>
+          <p class="csx__content-blurb">Redesigned the website for Tallahassee's free festival of literature and music.</p>
           <span class="csx__cta">View case study <span class="csx__arrow" aria-hidden="true">&rarr;</span></span>
         </div>
         <!-- <span class="csx__index">04</span> -->
@@ -196,6 +179,23 @@ $container = get_theme_mod( 'understrap_container_type' );
       }).join("");
     })();
   </script>
+
+<section class="jj-clients" aria-labelledby="clients-title">
+  <div class="jj-clients__inner">
+    <h2 class="jj-clients__title" id="clients-title">Clients</h2>
+    <ul class="jj-clients__list">
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/florida-state-parks.svg" alt="Florida State Parks" width="500" height="126" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/veterans-florida.png" alt="Veterans Florida" width="800" height="282" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/word-of-south.png" alt="Word of South" width="400" height="185" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/visit-wakulla.svg" alt="Visit Wakulla" width="185" height="63" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/golds-gym.svg" alt="Gold&#8217;s Gym" width="128" height="128" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/laguna-caribe.png" alt="Laguna Caribe" width="400" height="160" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/kitchen-law.svg" alt="The Kitchen Law Firm" width="776" height="402" loading="lazy" decoding="async"></li>
+      <li class="jj-clients__item is-mono"><img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/img/clients/warshauer-atkins.png" alt="Warshauer Atkins" width="441" height="362" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
+</section>
+
 </section>
 <!-- ============================================================
      END "OTHER WORK"
