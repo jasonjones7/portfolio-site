@@ -480,11 +480,6 @@ body.jjd-cs { overflow-x: clip !important; overflow-y: visible !important; }
 }
 .jj-cs-main .wp-block-columns:has(img[style*="height:600px"]) img { border-radius: 0; }
 
-/* Sections breathe */
-.jj-cs-main .wp-block-spacer[style*="height:80px"],
-.jj-cs-main .wp-block-spacer[style*="height:96px"],
-.jj-cs-main .wp-block-spacer[style*="height:100px"],
-.jj-cs-main .wp-block-spacer[style*="height:126px"] { height: clamp(48px, 7vw, 112px) !important; }
 
 /* Next / previous project */
 .jj-cs-next {
@@ -1214,3 +1209,49 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !imp
   color: #fff;
 }
 .jj-clients h2.jj-clients__title { margin-bottom: var(--jj-head-gap) !important; }
+
+/* --------------------------------------------------------------------------
+   Case study typography and rhythm (replaces spacer blocks in the editor).
+   Scale from an 18px body on a ~1.25 ratio: 14 caption, 18 body, 22 sub-head,
+   ~44 section head. Space sits above headings, not below them.
+   -------------------------------------------------------------------------- */
+.jj-cs-main .entry-content > :not(h2):not(h3) { margin-top: 0 !important; margin-bottom: 0 !important; }
+.jj-cs-main .entry-content > h2 { margin-bottom: 0.45em !important; }
+.jj-cs-main .wp-block-columns { margin-bottom: 0 !important; }
+.jj-cs-main .wp-block-column > :last-child { margin-bottom: 0 !important; }
+
+.jj-cs-main p { margin: 0 0 1em; }
+.jj-cs-main ul,
+.jj-cs-main ol { margin: 0 0 1em; padding-left: 1.25em; }
+
+.jj-cs-main h2 {
+  font-size: clamp(2rem, 1.3rem + 1.6vw, 2.75rem) !important;
+  line-height: 1.05;
+  margin: clamp(64px, 7vw, 104px) 0 0.45em !important;
+}
+.jj-cs-main .entry-content > :first-child > .wp-block-column > h2:first-child,
+.jj-cs-main .entry-content > h2:first-child { margin-top: 0 !important; }
+
+.jj-cs-main h3 {
+  font-size: 1.375rem !important;
+  line-height: 1.25;
+  letter-spacing: -0.01em !important;
+  margin: 2.2em 0 0.55em !important;
+  color: var(--jj-paper);
+}
+
+/* Image rows: a clear break after text, a tight gap between rows */
+.jj-cs-main .entry-content > .wp-block-columns:has(img, video),
+.jj-cs-main .entry-content > .wp-block-image,
+.jj-cs-main .entry-content > .wp-block-gallery,
+.jj-cs-main .entry-content > .wp-block-video { margin-top: clamp(28px, 3.2vw, 44px) !important; }
+.jj-cs-main .entry-content > .wp-block-columns:has(img, video) + .wp-block-columns:has(img, video),
+.jj-cs-main .entry-content > .wp-block-image + .wp-block-image { margin-top: 20px !important; }
+.jj-cs-main .wp-block-column > .wp-block-image + .wp-block-image { margin-top: 20px; }
+
+.jj-cs-main figcaption {
+  margin-top: 10px !important;
+  font-size: 0.875rem !important;
+  line-height: 1.4;
+  color: var(--jj-muted) !important;
+}
