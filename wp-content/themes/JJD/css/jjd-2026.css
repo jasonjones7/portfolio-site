@@ -1116,3 +1116,23 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child { line-height: 1 !imp
   .csx .csx__img, .csx .csx__arrow { transition: none; }
   .csx .csx__panel:hover .csx__img, .csx .csx__panel:focus-within .csx__img { transform: none; }
 }
+
+/* Zoom: tall images (emails) open at readable width and scroll top to bottom */
+.jj-zoom.is-tall .jj-zoom__figure {
+  display: block;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 72px clamp(16px, 7vw, 112px) 88px;
+  outline: none;
+  scrollbar-color: rgba(243, 237, 225, .35) transparent;
+}
+.jj-zoom.is-tall .jj-zoom__img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 720px);
+  max-height: none;
+  cursor: auto;
+}

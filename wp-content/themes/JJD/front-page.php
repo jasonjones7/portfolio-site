@@ -51,7 +51,7 @@ $container = get_theme_mod( 'understrap_container_type' );
     <header class="csx__header" id="work" style="scroll-margin-top:40px;">
       <div>
         <!-- <p class="csx__eyebrow">Selected Work</p> -->
-        <h2 class="csx__title">Featured Work</h2>
+        <h2 class="csx__title">Case Studies</h2>
       </div>
       <!-- <p class="csx__lede">Hover or focus a panel to open it. Each project below shipped to production — real teams, real numbers.</p> -->
     </header>

@@ -63,6 +63,8 @@
 
 		var big = dlg.querySelector('.jj-zoom__img');
 		var count = dlg.querySelector('.jj-zoom__count');
+		var fig = dlg.querySelector('.jj-zoom__figure');
+		fig.setAttribute('tabindex', '-1');
 		var current = 0;
 		var opener = null;
 
@@ -70,6 +72,12 @@
 			current = (i + imgs.length) % imgs.length;
 			var src = imgs[current];
 			dlg.classList.toggle('is-tile', onTile(src));
+			// Tall images (emails, long pages) open at readable width and scroll.
+			var w = src.naturalWidth || parseInt(src.getAttribute('width'), 10) || 1;
+			var h = src.naturalHeight || parseInt(src.getAttribute('height'), 10) || 0;
+			var tall = h / w > 1.8;
+			dlg.classList.toggle('is-tall', tall);
+			fig.scrollTop = 0;
 			big.classList.remove('is-in');
 			big.src = largestSrc(src);
 			big.alt = src.alt || '';
@@ -83,6 +91,7 @@
 			show(i);
 			dlg.showModal();
 			document.documentElement.classList.add('jj-zoom-open');
+			if (dlg.classList.contains('is-tall')) { fig.focus({ preventScroll: true }); }
 		}
 
 		function close() {
