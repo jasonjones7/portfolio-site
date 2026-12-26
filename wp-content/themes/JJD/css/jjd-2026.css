@@ -599,6 +599,9 @@ body.jjd-dark .entry-content figure:has(> img.wp-image-1113),
 body.jjd-dark .entry-content figure:has(> img.wp-image-1115),
 body.jjd-dark .entry-content figure:has(> img.wp-image-1118),
 body.jjd-dark .entry-content figure:has(> img.wp-image-1119),
+body.jjd-dark .entry-content figure:has(> img.wp-image-58),
+body.jjd-dark .entry-content figure:has(> img.wp-image-66),
+body.jjd-dark .entry-content figure:has(> img.wp-image-1122),
 body.jjd-dark .entry-content figure:has(> img.wp-image-71),
 body.jjd-dark .entry-content figure:has(> img.wp-image-61),
 body.jjd-dark .entry-content figure:has(> img.wp-image-779),
@@ -1291,3 +1294,7 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child {
 }
 .m-scroll__title h2 { flex: 0 0 auto; transition: none !important; }
 @keyframes jjMarquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+/* Branding: tiles keep one size when the last row isn't full (no stretching) */
+body.page-id-55 .wp-block-gallery.has-nested-images { justify-content: center; }
+body.page-id-55 .wp-block-gallery.has-nested-images figure.wp-block-image { flex-grow: 0 !important; }
