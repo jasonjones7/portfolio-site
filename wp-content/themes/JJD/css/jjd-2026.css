@@ -1273,3 +1273,7 @@ body.jjd-dark:not(.jjd-cs) .entry-content > h1:first-child {
   text-wrap: balance;
   margin: 0 0 0.6em !important;
 }
+
+/* Other Work: same cards as Case Studies (markup reuses .csx panels) */
+.jjd-otherwork__wrap .csx.csx--other { padding: 0 !important; background: none; }
+.csx .csx__content-title { text-transform: none !important; }
