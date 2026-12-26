@@ -82,11 +82,18 @@
 			dlg.classList.toggle('is-tall', tall);
 			big.style.maxWidth = tall ? 'min(100%, ' + Math.round(cap) + 'px)' : '';
 			fig.scrollTop = 0;
+			// Hide the previous image and only fade in the new one once it has loaded,
+			// so the last image never flashes before the next.
 			big.classList.remove('is-in');
-			big.src = largestSrc(src);
+			big.removeAttribute('src');
+			var token = (big._jjToken = (big._jjToken || 0) + 1);
+			var reveal = function () { if (big._jjToken === token) { requestAnimationFrame(function () { big.classList.add('is-in'); }); } };
+			big.onload = reveal;
+			big.onerror = reveal;
 			big.alt = src.alt || '';
+			big.src = largestSrc(src);
+			if (big.complete && big.naturalWidth) { reveal(); }
 			count.textContent = imgs.length > 1 ? (current + 1) + ' / ' + imgs.length : '';
-			requestAnimationFrame(function () { big.classList.add('is-in'); });
 		}
 
 		function open(i, from) {
@@ -105,6 +112,7 @@
 		dlg.addEventListener('close', function () {
 			document.documentElement.classList.remove('jj-zoom-open');
 			big.classList.remove('is-in');
+			big.removeAttribute('src');
 			if (opener) { opener.focus({ preventScroll: true }); }
 		});
 
