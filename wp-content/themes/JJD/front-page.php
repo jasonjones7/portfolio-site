@@ -123,7 +123,7 @@ $container = get_theme_mod( 'understrap_container_type' );
         
       </header>
 
-      <div class="jjd-otherwork__grid" id="jjd-otherwork-grid"><!-- cards injected by JS --></div>
+      <div class="csx csx--other"><div class="csx__row jjd-otherwork__grid" id="jjd-otherwork-grid"><!-- cards injected by JS --></div></div>
     </div>
   </div>
 
@@ -163,19 +163,16 @@ $container = get_theme_mod( 'understrap_container_type' );
 
       grid.innerHTML = tiles.map(function (t) {
         return '' +
-          '<a class="jjd-otherwork__card" href="' + esc(t.href) + '">' +
-            '<div class="jjd-otherwork__media">' +
-              '<img class="jjd-otherwork__img" loading="lazy" src="' + esc(t.image) + '" alt="' + esc(t.alt) + '">' +
-              '<div class="jjd-otherwork__scrim"></div>' +
-              
+          '<article class="csx__panel">' +
+            '<a class="csx__link" href="' + esc(t.href) + '" aria-label="View ' + esc(t.label) + ' work"></a>' +
+            '<img class="csx__img" loading="lazy" src="' + esc(t.image) + '" alt="">' +
+            '<div class="csx__scrim"></div>' +
+            '<div class="csx__content">' +
+              '<h3 class="csx__content-title">' + esc(t.label) + '</h3>' +
+              '<p class="csx__content-blurb">' + esc(t.blurb) + '</p>' +
+              '<span class="csx__cta">View work <span class="csx__arrow" aria-hidden="true">&rarr;</span></span>' +
             '</div>' +
-            '<div class="jjd-otherwork__body">' +
-              // '<span class=".csx__content-industry">' + esc(t.meta) + '</span>' +
-              '<h3 class="jjd-otherwork__label">' + esc(t.label) + '</h3>' +
-              '<p class="jjd-otherwork__blurb">' + esc(t.blurb) + '</p>' +
-              '<span class="jjd-otherwork__view">VIEW <span class="jjd-otherwork__arrow">&rarr;</span></span>' +
-            '</div>' +
-          '</a>';
+          '</article>';
       }).join("");
     })();
   </script>
